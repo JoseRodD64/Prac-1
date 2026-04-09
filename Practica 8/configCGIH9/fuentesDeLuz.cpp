@@ -479,4 +479,5 @@ void MouseCallback(GLFWwindow *window, double xPos, double yPos)
 
 	camera.ProcessMouseMovement(xOffset, yOffset);
 }
-//Ejercicio1: Usar las otras tres luces  puntuales esquinadas en el suelo del paso y ponerles un color distinto.
+//Ejercicio1: Usar las otras tres luces  puntuales esquinadas en el suelo del pasto
+//Ejercicio 2: Poner las luces en diferentes colores.
