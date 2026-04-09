@@ -53,6 +53,7 @@ int main() {
 	}
 
 	glfwMakeContextCurrent(window);
+	glfwSwapInterval(1);
 	glewExperimental = GL_TRUE;
 
 	//Verificación de errores de inicialización de glew
