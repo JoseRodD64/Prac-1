@@ -159,13 +159,14 @@ vec3 CalcSpotLight( SpotLight light, vec3 normal, vec3 fragPos, vec3 viewDir )
     float intensity = clamp( ( theta - light.outerCutOff ) / epsilon, 0.0, 1.0 );
     
     // Combine results
-    vec3 ambient = light.ambient * vec3( texture( material.diffuse, TexCoords ) );
-    vec3 diffuse = light.diffuse * diff * vec3( texture( material.diffuse, TexCoords ) );
-    vec3 specular = light.specular * spec * vec3( texture( material.specular, TexCoords ) );
+    vec3 ambient = light.ambient * vec3( 0.8, 0.8, 0.8 );
+    vec3 diffuse = light.diffuse * diff * vec3( 0.8, 0.8, 0.8 );
+    vec3 specular = light.specular * spec * vec3( 1.0, 1.0, 1.0 );
     
     ambient *= attenuation * intensity;
     diffuse *= attenuation * intensity;
     specular *= attenuation * intensity;
+
     
     return ( ambient + diffuse + specular );
 }
