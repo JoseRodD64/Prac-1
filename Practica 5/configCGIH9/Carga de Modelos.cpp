@@ -97,7 +97,7 @@ int main( )
     // Load models
     glm::mat4 projection = glm::perspective( camera.GetZoom( ), ( float )SCREEN_WIDTH/( float )SCREEN_HEIGHT, 0.1f, 100.0f );
     //Mandamos a llamara el modelo (Ejercicio 1)
-    Model dog((char*)"Models/RedDog.obj");
+    Model dog((char*)"Models/Escenario Teoria.obj");
     Model cat((char*)"Models/miGato.obj");
 
     // Game loop
@@ -128,24 +128,6 @@ int main( )
         modelDog1 = glm::scale(modelDog1, glm::vec3(0.5f, 0.5f, 0.5f));
         glUniformMatrix4fv(glGetUniformLocation(shader.Program, "model"), 1, GL_FALSE, glm::value_ptr(modelDog1));
         dog.Draw(shader);
-
-        // 2. Segundo perro (Más grande, a la derecha)
-        glm::mat4 modelDog2 = glm::translate(glm::mat4(1.0f), glm::vec3(2.0f, 0.0f, 0.0f));
-        modelDog2 = glm::scale(modelDog2, glm::vec3(1.5f, 1.5f, 1.5f));
-        glUniformMatrix4fv(glGetUniformLocation(shader.Program, "model"), 1, GL_FALSE, glm::value_ptr(modelDog2));
-        dog.Draw(shader);
-
-
-        // 3. Gato (Tamaño normal, al fondo)
-        glm::mat4 modelCat1 = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -3.0f));
-        glUniformMatrix4fv(glGetUniformLocation(shader.Program, "model"), 1, GL_FALSE, glm::value_ptr(modelCat1));
-        cat.Draw(shader);
-
-        // 4. Gato (mas pequeño al frente)
-        glm::mat4 modelCat2 = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, 3.0f));
-        modelCat2 = glm::scale(modelCat2, glm::vec3(0.5f, 0.5f, 0.5f));
-        glUniformMatrix4fv(glGetUniformLocation(shader.Program, "model"), 1, GL_FALSE, glm::value_ptr(modelCat2));
-        cat.Draw(shader);
         // Swap the buffers
         glfwSwapBuffers( window );
     }
